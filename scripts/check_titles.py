@@ -182,12 +182,12 @@ class TitleChecker(ctk.CTk):
     def read_inventory(self):
         self.warning_label.configure(text="Reading inventory file")
         market = self.market.get()
-        query = f"""SELECT sku, product_name
-                    FROM `reports.fba_inventory_planning`
-                    WHERE marketplace = "{market}"
-                    AND snapshot_date = (
-                        SELECT MAX(snapshot_date) FROM `reports.fba_inventory_planning`
-                        WHERE marketplace = "{market}"
+        query = f"""SELECT seller_sku AS sku, item_name AS product_name
+                    FROM `reports.all_listing_report`
+                    WHERE country_code = "{market}"
+                    AND date = (
+                        SELECT MAX(date) FROM `reports.all_listing_report`
+                        WHERE country_code = "{market}"
                     )"""
         inv_file: pd.DataFrame = self.client.query(query).to_dataframe()
         parts = inv_file["product_name"].astype("string").str.partition("|")
