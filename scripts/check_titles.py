@@ -185,6 +185,7 @@ class TitleChecker(ctk.CTk):
         query = f"""SELECT seller_sku AS sku, item_name AS product_name
                     FROM `reports.all_listing_report`
                     WHERE country_code = "{market}"
+                    AND status = 'Active'
                     AND date = (
                         SELECT MAX(date) FROM `reports.all_listing_report`
                         WHERE country_code = "{market}"
